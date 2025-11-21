@@ -3,29 +3,32 @@ import React,{useState} from 'react'
 import './App.css'
 
 function App() {
-  function initialState(){ 
-    console.log('expensive' + Date.now())  
-    return 0;
-    }
-  
-  const [i,setCount]  =  useState(()=>initialState())
-  const [flag,setFlag]  = useState(true)
-    
+   const [sObj,setCount] = useState({
+    cnt:0,
+    mFlag:true
+   }); 
+
+ 
   const chagngedCounter=(op)=>{
-      if(op=== '+'){ 
-        setCount(i+1);
+    let tC = sObj.cnt;  
+    if(op === '+'){ 
+        tC++
+        setCount({...sObj,cnt:tC});
       }
-      else{
-        setCount(i-1)
+    else{
+        tC--
+        setCount({...sObj,cnt:tC})
       }
    }
+   
   return (
     <div className="App">
-      <h2>{i}</h2>
-      <button className="cbtn" onClick={()=>chagngedCounter('+')}><span>Increment</span></button>
-      <button className="cbtn" onClick={()=>chagngedCounter('-')}><span>Decrement</span></button>  
-      <h2>{flag.toString()}</h2>
-      <button onClick={()=>{setFlag(!flag)}}>Toggle</button>
+      <h2>Counter:{sObj.cnt}</h2>
+      <button className="cbtn" onClick={()=>chagngedCounter('+')}><span>+</span></button>
+      <button className="cbtn" onClick={()=>chagngedCounter('-')}><span>-</span></button>  
+      <h2>{sObj.mFlag.toString()}</h2>
+      <h3>{JSON.stringify(sObj)}</h3>
+      <button onClick={()=>{setCount({...sObj,mFlag:!sObj.mFlag})}}>Toggle</button>
     </div>
   );
 }

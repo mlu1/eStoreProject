@@ -43,9 +43,7 @@ function App() {
   const getData=(e)=>{
     console.log(e);
   }
-
   
-
   const formData=(e)=>{
     e.preventDefault();
     let allData = `First Name: ${firstNm} \n Last Name: ${lastNm} \n Email: ${email} \n Mobile: ${mobile}`;
@@ -53,8 +51,15 @@ function App() {
   }
 
   const inputChangeHandler=(e)=>{  
-    setPersonInfo({...personInfo, [e.target.name]: e.target.value});  
-  } 
+    setPersonInfo((prevState) => ({...prevState, [e.target.name]: e.target.value}));
+
+    // Alternative approach
+    //setPersonInfo({...personInfo, [e.target.name]: e.target.value});  
+  }
+  
+  const inputChcekboxHandler=(e)=>{  
+    setPersonInfo((prevState) => ({...prevState, [e.target.name]: e.target.checked}));
+  }
 
   return (
     <div className="App">
@@ -65,7 +70,6 @@ function App() {
         <button onClick={(e)=>getData("Button Clicked")}>Get Data</button>
         <input type="text" onChange={getInputData}/>
         <h3>{h}</h3>
-
         <div className='form_container'>
           <h1>Form Study</h1>
           <form onSubmit ={formData}> 
@@ -76,7 +80,7 @@ function App() {
             <br/>
             <input type="text" placeholder='Email' onChange={inputChangeHandler} name="email"/>
             <br/>
-            <input type="text" placeholder='Mobile' onChange={inputChangeHandler} name="mobile"/>
+            <input type="checkbox" onChange={inputChcekboxHandler} name="mobile"/>
             <br/>
             <button type="submit" value="Submit">Submit</button>
         </form>

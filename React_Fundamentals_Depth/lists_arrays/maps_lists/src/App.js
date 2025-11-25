@@ -11,6 +11,14 @@ function App() {
      {id:4, pname:"Mango",price:200}
     ];
 
+
+  const [personInfo,setPersonInfo] = useState({
+    firstName:'',
+    lastName:'',
+    email:'',
+    mobile:''
+  })
+    
   const courses  = {pCode:1001,pName:"Java"}
   const [firstNm, setFirstNm] = useState("");
   const [lastNm, setLastNm] = useState("");
@@ -36,25 +44,17 @@ function App() {
     console.log(e);
   }
 
-  const firstNameChangeHandler=(e)=>{ 
-    setFirstNm(e.target.value);
-  }
-
-  const lastNameChangeHandler=(e)=>{ 
-    setLastNm(e.target.value);
-  }
-  const emailChangeHandler=(e)=>{ 
-    setEmail(e.target.value);
-  }
-  const mobileChangeHandler=(e)=>{ 
-    setMobile(e.target.value);
-  }
+  
 
   const formData=(e)=>{
     e.preventDefault();
     let allData = `First Name: ${firstNm} \n Last Name: ${lastNm} \n Email: ${email} \n Mobile: ${mobile}`;
     setData(allData);
   }
+
+  const inputChangeHandler=(e)=>{  
+    setPersonInfo({...personInfo, [e.target.name]: e.target.value});  
+  } 
 
   return (
     <div className="App">
@@ -71,17 +71,17 @@ function App() {
           <form onSubmit ={formData}> 
             <input type="text"
              placeholder='First Name' 
-             onChange={firstNameChangeHandler}/> 
-            <input type="text" placeholder='Last Name' onChange={lastNameChangeHandler}/>
+             onChange={inputChangeHandler} name="firstName"/> 
+            <input type="text" placeholder='Last Name' onChange={inputChangeHandler} name="lastName"/>
             <br/>
-            <input type="text" placeholder='Email' onChange={emailChangeHandler} />
+            <input type="text" placeholder='Email' onChange={inputChangeHandler} name="email"/>
             <br/>
-            <input type="text" placeholder='Mobile' onChange={mobileChangeHandler} />
+            <input type="text" placeholder='Mobile' onChange={inputChangeHandler} name="mobile"/>
             <br/>
             <button type="submit" value="Submit">Submit</button>
         </form>
         </div>
-        {Data}
+        {JSON.stringify(personInfo)}
       </div>
     </div>
   );

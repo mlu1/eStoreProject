@@ -1,6 +1,8 @@
 
 import React, { useState } from 'react';
 import './App.css';
+import Cart from './components/Cart';
+import Total from './components/Total';
 
 function App() {
   const products = [{pName:'Apple',price:20},
@@ -28,31 +30,22 @@ function App() {
 
   return (
     <div className="App">
-      <div className='customDiv'>
+      <div className ='customDiv'>
         <h3>Purchase Component</h3>
         <hr/>
         <select onChange={handleProdChange} >
           <option value=''>--Select Product--</option>
           {products.map((product, index) => (
-            <option key={index} value={product.pName}>
+            <option key={index} value={product.price}>
               {product.pName} - ${product.price}
             </option>
           ))}
         </select>
+        
       </div>
-      <div className="customDiv">
-         <h3>Cart Component</h3>
-         <hr/>
-          <ul>
-            {
-              cart.map((product,index)=>{
-                return(
-                  <li key={index}>{product.pName} </li>
-                )
-              })
-            }
-          </ul>
-      </div>
+      <Cart cart={cart}></Cart>
+      <Total total={total}></Total>
+      
     </div>    
   );
 }

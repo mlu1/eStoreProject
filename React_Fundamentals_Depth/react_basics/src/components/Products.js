@@ -7,7 +7,7 @@ const Products = (props)=>{
         {pCode:3,pName:"Grapes"},
         {pCode:4,pName:"Oranges"}
     ]);
-    
+
     const prodItems =(
         items.map((item)=>{
             return(
@@ -15,6 +15,7 @@ const Products = (props)=>{
             )   
         })
     )
+
     return (
         props.isAdmin?
         prodItems:

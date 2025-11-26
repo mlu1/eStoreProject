@@ -3,7 +3,7 @@ import Products from './components/Products'
 import './App.css';
 
 function App() {
-  const [isAdmin,setIsAdmin] = useState(true)
+  const [isAdmin,setIsAdmin] = useState(false)
   const inputChangeHandler=(e)=>{
     setIsAdmin(e.target.checked);
   }

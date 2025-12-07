@@ -1,5 +1,4 @@
 
-
 $my-color:rgb(250, 245, 245);
 
 .header{
@@ -10,8 +9,10 @@ $my-color:rgb(250, 245, 245);
   .header__logo{
     padding:10px 20px;
     color:$my-color;
-    font-family: "Pacifico", cursive;
-    font-size: xx-large;
+
+    padding: 10px 20px;
+  font-family: "Pacifico", cursive;
+  font-size: xx-large;
   
   a {
     display: inline-block;
@@ -71,7 +72,7 @@ $my-color:rgb(250, 245, 245);
       a {
         font-size: 18px;
         color: #111111;
-        position:relative;
+        position: relative;
   
         .tip {
           position: absolute;
@@ -91,6 +92,16 @@ $my-color:rgb(250, 245, 245);
     }
   }
 
+  // a::after{
+  //   position:absolute;
+  //   content: "/";
+  //   right:-8px 
+  // }
+  
+  // a:last-child::after{
+  //   display: none;
+  // }
+  
   .widget{
     display: inline-block;
   
@@ -98,6 +109,7 @@ $my-color:rgb(250, 245, 245);
 
   li{
     list-style: none;
+    display: inline-block;
     color:white;
     margin-right:20px;
   }

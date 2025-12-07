@@ -1,8 +1,7 @@
-@import '../../style/sass/_variable.scss';
-
 .sidebar_category{
     margin-bottom: 30px;
     .section-title{
+        margin-bottom: 30px;
         h4{
             font-size:18px;
             color:black;
@@ -17,11 +16,12 @@
             &:after{
                 position: absolute;
                 background:red;
-                content: "/";
+                content: "";
                 left:0;
                 bottom:0;
                 height:2px;
                 width:70px;
+
             }
         }
     }
@@ -63,32 +63,33 @@
       list-style: none;
       position: relative;
       padding-left: 16px;
-
+display: block;
       &:before {
         position: absolute;
         left: 4px;
         top: 14px;
         height: 1px;
         width: 4px;
-        background: $sideColor;
+        background: #666666;
         content: "";
       }
 
       a {
         font-size: 14px;
-        color: $sideColor;
+        color: #666666;
         line-height: 30px;
       }
     }
   }
 }
 
+
 .category_accordian .card-heading a:after,
 .category_accordian .card-heading > a.active[aria-expanded="false"]:after {
   content: "\f107";
   font-size: 14px;
-  font-family: $cool-fonts;
-  color: $sideColor;
+  font-family: "FontAwesome";
+  color: #666666;
   position: absolute;
   right: 30px;
   top: 0px;
@@ -97,8 +98,8 @@
 .category_accordian .card-heading.active a:after {
   content: "\f106";
   font-size: 14px;
-  font-family: $cool-fonts;
-  color: $sideColor;
+  font-family: "FontAwesome";
+  color: #666666;
   position: absolute;
   right: 30px;
   top: -1px;
@@ -108,8 +109,8 @@
 .category_accordian .card-heading > a.active:after {
   content: "\f106";
   font-size: 14px;
-  font-family: $cool-fonts;
-  color: $sideColor;
+  font-family: "FontAwesome";
+  color: #666666;
   position: absolute;
   right: 30px;
   top: -1px;

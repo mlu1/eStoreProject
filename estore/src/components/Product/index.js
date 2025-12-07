@@ -6,7 +6,7 @@ const products = [
     require("../../assets/img/shop/shop-2.jpg"),
     require("../../assets/img/shop/shop-3.jpg"),
     require("../../assets/img/shop/shop-4.jpg"),
-    require("../../assets/img/shop/shop-5.jpg")
+    require("../../assets/img/shop/shop-5.jpg"),
 ]
 
 const Product = () => (

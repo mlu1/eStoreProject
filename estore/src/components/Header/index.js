@@ -1,5 +1,5 @@
 import React from "react";
-import TopMenu from "../TopMenu";
+import TopMenu from "../TopMenu"
 import "./_header.scss"
 const Header = () => (
   <>
@@ -21,6 +21,7 @@ const Header = () => (
                   <option>Women</option>
                   <option>Kids</option>
                 </select>
+
               </div>
 
               <input type="text" className="form-control" />
@@ -48,8 +49,8 @@ const Header = () => (
 
         </div>
       </div>
-      <TopMenu/>
     </header>
+    <TopMenu/>
   </>
 )
 

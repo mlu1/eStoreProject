@@ -1,5 +1,5 @@
 const express = require('express');
-const product = express();
+const product = express.Router();
 const database = require('../Database');
 
 product.get("/getCategories",(req,res)=>{
@@ -26,6 +26,32 @@ product.get("/getCategories",(req,res)=>{
             });
         }
     })
+})
+
+product.get("/getProducts",(req,res)=>{
+    let appData = {
+        isError:false,
+        data:[]
+    };
+    database.connection.getConnection((err,connection)=>{
+        if(err){
+            appData.isError = true;
+            appData.data = err;
+            res.status(500).json(appData);
+        }else{
+            connection.query('Select * from products',(error,rows)=>{
+                if(error){
+                    console.log('Database query error:', error);
+                    appData.isError = true;
+                    appData.data = error;
+                    res.status(500).json(appData);
+                } else {
+                    appData.data = rows;
+                    res.status(200).json(appData);
+                }
+            });
+        }
+    }) 
 })
 
 module.exports = product;

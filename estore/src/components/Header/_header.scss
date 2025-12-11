@@ -73,23 +73,28 @@ $my-color:rgb(250, 245, 245);
         font-size: 18px;
         color: #111111;
         position: relative;
-  
-        .tip {
+        
+        &:hover {
+          text-decoration: none;
+        }
+      }
+      .tip {
           position: absolute;
-          right: -12px;
-          top: -11px;
+          right: 6px;
+          top: 16px;
           height: 18px;
           width: 18px;
-          background: #111111;
+          background: orange;
           font-size: 10px;
-          font-weight: 500;
-          color: $my-color;
+          font-weight: 600;
+          color: #000000;
           line-height: 18px;
           text-align: center;
           border-radius: 50%;
         }
-      }
     }
+    
+
   }
 
   // a::after{

@@ -82,10 +82,10 @@ export const getProductCatgories =()=> async(dispatch)=>{
         console.log("RESPONSE FROM API", res.data);
 
         let parentCat = res.data.data.filter(x => x.parentcategoryid === null);
-        
+        console.log('PARENT',parentCat);
         console.log('TEMP_CAT_BEFORE',res.data.data.filter(x=>x.parentcategoryid === 1).map(y=>{
             return {
-                Id:y.id,
+                Id:y.categoryid,
                 Name:y.category
             }
         })) 
@@ -98,7 +98,7 @@ export const getProductCatgories =()=> async(dispatch)=>{
                 Category: item.category,
                 SubCategory: res.data.data.filter(x=>x.parentcategoryid === item.categoryid).map(y=>{
                     return {
-                        Id:y.id,
+                        Id:y.categoryid,
                         Name:y.category
                     }
                 }) 

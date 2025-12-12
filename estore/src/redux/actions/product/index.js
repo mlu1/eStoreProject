@@ -128,12 +128,14 @@ export const getProducts =()=> async(dispatch)=>{
                 let productsList = res.data.data.map((item)=>{
                     return {
                         Id:item.id,
+                        categoryId:item.categoryid,
                         imageSrc:`http://localhost:5000/${item.productimg}`,
                         name:item.productname,
                         price:item.price
                     }
                 })
                 dispatch(_getProducts(productsList))
+                dispatch(_getFilteredProducts(productsList))
             }
             catch(ex){
                 console.log("ERROR",ex)
@@ -151,7 +153,42 @@ export const getProducts =()=> async(dispatch)=>{
 export const _getProducts =(data)=>{
     return{
         type:actionTypes.PRODUCT,
-        data:data
+        data
     }
 }
 
+export const _getFilteredProducts =(data)=>{
+    return{
+        type:actionTypes.FILTER_PRODUCT,
+        data
+    }
+}
+
+export const applyFilter =(param,data)=> (dispatch)=>{
+    let query = buildQuery(param);
+    console.log("BUILT QUERY",query)
+
+    let filteredData = filterData(data.products,query);
+    console.log("FILTERED DATA",filteredData)
+    dispatch(_getFilteredProducts(filteredData)) 
+
+}
+
+const buildQuery =(filter)=>{
+    let query ={}
+    for (let key in filter){
+        query[key]=filter[key]   
+    }
+    return query;
+}
+
+const filterData =(data,query)=>{
+    const filteredData = data.filter(item=>{
+        for (let keys in query){
+            if (query[keys] === undefined) return false;
+            else if (!query[keys].includes(item[keys]))return false;
+            }
+            return true;   
+    });
+    return filteredData;
+}

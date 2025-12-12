@@ -4,7 +4,7 @@ import {product} from "./product";
 
 const rootReducer = combineReducers({
     topMenu,
-    product
+    product,
 })
 
 export default rootReducer

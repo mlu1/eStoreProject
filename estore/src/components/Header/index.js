@@ -46,7 +46,7 @@ const Header = () => {
               <ul className="header__right__widget">
                 <li><i className="fa fa-heart"></i> </li>
                 <li><i className="fa fa-shopping-cart">
-                  {cart.item.length > 0 && <div className="tip">{cart.totalQuantity}</div>}
+                  {cart.item > 0 && <div className="tip">{cart.totalQuantity}</div>}
                   </i></li>
               </ul>
             </div>

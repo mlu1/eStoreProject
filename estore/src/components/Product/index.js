@@ -1,6 +1,8 @@
 import React,{useEffect} from "react";
 import {useSelector,useDispatch} from "react-redux";
 import * as actions from "../../redux/actions";
+import {Link,NavLink} from "react-router-dom"
+import productdetails from "./productDetails";
 
 import './_product.scss'
 
@@ -51,7 +53,11 @@ const Product = () => {
                     </div>
                     <div className="product__item__text">
                         <h6>
-                             <a href="#">{item.name}</a>
+                             <Link to={{
+                                    pathname: "/productdetails",
+                                    state: item
+                                }}>{item.name}
+                            </Link>
                         </h6>
                         <div className="rating">
                             <i className="fa fa-star" />

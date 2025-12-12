@@ -27,62 +27,129 @@ const SideBar=()=>{
         dispatch(actions.applyFilter(null,product))
        
        console.log("APPLY FILTER",tmpFilter)
+       console.log(tmpFilter);
     }
     
-    const checkboxchange=(e,item)=>{
-        console.log("CHECKBOX CHANGE",e.target.checked)
-        let categories = [...categoryFilter]
-        let index = categories.findIndex(item=>item.Id >= e.target.value)
-        if (!e.target.checked && index>-1){
-           categories = categories.slice(0,index).concat(categories.slice(index+1,categories.length))
+    const checkboxchange = (e, item) => {
+
+        let categories = [...categoryFilter];
+
+        let index = categories.findIndex(item => item.Id >= e.target.value);
+        console.log("INDEX", index);
+
+        if (!e.target.checked) {
+            categories = categories.slice(0, index).concat(categories.slice(index + 1, categories.length));
+
         }
-        else if(e.target.checked){
-            categories.push(item)
+        else if (e.target.checked) {
+            categories.push(item);
         }
         setCategoryFilter(categories);
+
+
         applyFilter(categories);
+
     }
 
     console.log("CATEGORIES", product.SubCategory);
 
 
-    return(<div>
-        <div className="sidebar_category">
-            <div className="section-title">
-                <h4>Categories</h4>
-            </div>
-            {
-                product.categories.map((item,index)=>{
-                return(    
-                    <div className="category_accordian" key={index}>
-                        <div className="accordian">
-                            <div className="card">
-                                <div className="card-heading">
-                                    <a href ={null}>{item.Category}</a>
-                                </div>
-                                <div className="card-body">
-                                    <ul>
-                                        {
-                                            item.SubCategory.map((subitem,indx)=>{
-                                                return(<li key={indx}>
-                                                    {/*<a onClick={() => applyFilter(subitem)}>{subitem.Name}</a>}*/}
-                                                    <div className="form-check">
-                                                        <input type="checkbox" value = {subitem.Id} name = {subitem.Name}  className="form-check-input" onChange={(e) => checkboxchange(e,subitem)}/>    
-                                                        <label className="form-check-label" style={{color:'black'}}>{subitem.Name}</label>
-                                                    </div>
-                                                </li>)
-                                            })
-                                        }
-              
-                                    </ul>
+    return(
+        <div>
+            <div className="sidebar_category">
+                <div className="section-title">
+                    <h4>Categories</h4>
+                </div>
+                {
+                    product.categories.map((item, index) => {
+
+                        return (
+                            <div className="category_accordian" key={index}>
+                                <div className="accordian">
+                                    <div className="card">
+                                        <div className="card-heading">
+                                            <a>{item.Category}</a>
+                                        </div>
+                                        <div className="card-body">
+                                            <ul>
+                                                {
+                                                    item.SubCategory.map((subitem, ind) => (
+                                                        <li key={ind}>
+                                                            {/* <a href={null} onClick={()=>applyFilter(subitem)}>{subitem.Name} </a> */}
+                                                            <div className="form-check">
+                                                                <input type="checkbox" 
+                                                                value={subitem.Id} 
+                                                                name={subitem.Name} className="form-check-input" 
+                                                                onChange={(e) => checkboxchange(e, subitem)}
+                                                                checked = {categoryFilter.find(x=>x.Id===subitem.Id)?true:false}
+                                                                ></input>
+                                                                <label className="form-check-label" style={{ color: '#000' }} >{subitem.Name}</label>
+                                                            </div>
+                                                        </li>
+
+                                                    ))
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        )
+                    })
+                }
+            </div>
+
+            <div className="sidebar_category">
+                <div className="section-title">
+                    <h4>Shop by price</h4>
+                </div>
+                <div>
+                    {`Price : $${filter?.price?.min || 0}-$${filter?.price?.max || 0}`}
+                    <div>
+                        <p>
+                            {`Min: `}
+                            <input type="range" id="min" min={1} max={150} step={1}
+                                onChange={(e) => {
+                                    setFilter({
+                                        ...filter,
+                                        price: {
+                                            ...filter.price,
+                                            min: parseInt(e.target.value)
+                                        }
+                                    })
+
+                                    console.log(filter);
+
+                                }} />
+                        </p>
+                        <p>
+                            {`Max: `}
+                            <input type="range" id="max" min={1} max={150} step={1} onChange={(e) => {
+                                setFilter({
+                                    ...filter,
+                                    price: {
+                                        ...filter.price,
+                                        max: parseInt(e.target.value)
+                                    }
+                                })
+                                console.log(filter);
+                            }} />
+                        </p>
                     </div>
-                    )})
-            }
+                    <button className="btn-sidebar" 
+                    onClick={() => dispatch(actions.applyFilter(filter, product))}>{"Apply prices"}</button>
+                    <button className="btn-sidebar" onClick={() => {
+                        setFilter({});
+                        setCategoryFilter([]);
+                        dispatch(actions.applyFilter(null, product));
+                    }}>{"Remove all filter"}</button>
+                </div>
+
+            </div>
+
+
         </div>
-    </div>)
+    )
 }
 
 export default SideBar;

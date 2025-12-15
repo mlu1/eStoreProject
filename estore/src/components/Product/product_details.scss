@@ -29,3 +29,12 @@ h3{
     margin-left:20px;
     margin-right:20px; 
 }
+
+.control-area{
+    display: flex;
+    flex-direction: row;
+    width:350px;
+    height: fit-content;
+    gap:2px;
+}
+

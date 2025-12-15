@@ -4,6 +4,7 @@ import TopMenu from "../TopMenu"
 import "./_header.scss"
 const Header = () => {
   const { cart } = useSelector((obj) => obj);
+  
   return (
   <>
     <header className="header">

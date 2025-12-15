@@ -53,11 +53,9 @@ const Product = () => {
                     </div>
                     <div className="product__item__text">
                         <h6>
-                             <Link to={{
-                                    pathname: "/productdetails",
-                                    state: item
-                                }}>{item.name}
-                            </Link>
+                            <Link to="/productdetails" state={{ item }}>
+                                {item.name}
+                            </Link>       
                         </h6>
                         <div className="rating">
                             <i className="fa fa-star" />

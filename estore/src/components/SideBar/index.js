@@ -34,7 +34,7 @@ const SideBar=()=>{
 
         let categories = [...categoryFilter];
 
-        let index = categories.findIndex(item => item.Id >= e.target.value);
+        let index = categories.findIndex(category => category.Id === item.Id);
         console.log("INDEX", index);
 
         if (!e.target.checked) {

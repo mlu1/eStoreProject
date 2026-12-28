@@ -9,15 +9,18 @@ const ProductDetails = (props) => {
 
     const { cart } = useSelector(obj => obj);
     const [qty,setQty] = useState(1);
+    const [showLoginPopup, setShowLoginPopup] = useState(false);
     const location = useLocation();
     const item = location.state?.item;
     const dispatch = useDispatch();
 
 
-    const updateCart = (product) => {
-        //console.log(product,qty);
+    const updateCart = async (product) => {
         let tmpProduct = { ...product, quantity: parseInt(qty) }
-        dispatch(actions.addCartItems(tmpProduct))
+        const wasAdded = await dispatch(actions.addCartItems(tmpProduct))
+        if (!wasAdded) {
+            setShowLoginPopup(true);
+        }
     }
 
     useEffect(() => {
@@ -29,6 +32,15 @@ const ProductDetails = (props) => {
     return(
     
         <div className="container">
+            {showLoginPopup && (
+                <div className="product-popup-backdrop" onClick={() => setShowLoginPopup(false)}>
+                    <div className="product-popup" onClick={(event) => event.stopPropagation()}>
+                        <h5>Sign in required</h5>
+                        <p>Please sign in before adding items to cart.</p>
+                        <button className="btn btn-success btn-sm" onClick={() => setShowLoginPopup(false)}>OK</button>
+                    </div>
+                </div>
+            )}
             <div className="component_product_details">
                 <div className="col-lg-6">
                     <img src={item.imageSrc} />

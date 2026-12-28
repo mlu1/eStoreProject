@@ -68,3 +68,43 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Auth popup API
+
+The header Sign-in/Sign-up popup calls the backend at:
+
+- `POST http://localhost:5000/auth/api/signUp`
+- `POST http://localhost:5000/auth/api/signIn`
+
+The backend creates and uses an `estore.users` table, stores hashed passwords, and returns a JWT token.
+
+Backend configuration uses environment variables from [`.env.example`](../estoreServer/.env.example):
+
+- `DB_HOST`
+- `DB_PORT`
+- `DB_USER`
+- `DB_PASSWORD`
+- `DB_NAME`
+- `JWT_SECRET`
+
+Copy the example and set your values before starting backend:
+
+```powershell
+Copy-Item ..\estoreServer\.env.example ..\estoreServer\.env
+```
+
+## Cart and simulated purchase
+
+- Add-to-cart requires a logged-in user.
+- Add to cart from product cards or product details.
+- Click the cart icon in the header to open `/cart`.
+- Use `+` / `-` to adjust quantity and **Remove** to delete a cart item.
+- Use **Simulate Purchase** to call protected checkout API `POST http://localhost:5000/orders/api/checkout` and create `orders`/`order_items` table rows.
+- View purchase history with protected endpoint `GET http://localhost:5000/orders/api/my-orders` and frontend route `/orders`.
+
+## Search and sort
+
+- Header search now filters by product name.
+- Category dropdown filters by `Men`, `Women`, or `Kids`.
+- Sorting supports price low/high and name A-Z.
+- **Reset** returns the full product list.

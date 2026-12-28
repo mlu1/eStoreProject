@@ -1,0 +1,38 @@
+.cart-page {
+    margin-top: 20px;
+}
+
+.cart-table {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.cart-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.4fr 1fr 1fr;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-header {
+    font-weight: 600;
+    background: #f8f8f8;
+}
+
+.cart-summary {
+    margin-top: 16px;
+}
+
+.cart-message {
+    margin-top: 12px;
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+.cart-qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

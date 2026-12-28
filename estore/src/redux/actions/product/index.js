@@ -21,6 +21,7 @@ const product = [{
     Id:4,
     name: "Product 4",
     imageSrc:require('../../../assets/img/shop/shop-4.jpg'),
+    price: 799.0,
     },{
     Id:5,
     name: "Product 5",
@@ -35,6 +36,7 @@ const product = [{
     Id:7,
     name: "Product 7",
     imageSrc:require('../../../assets/img/shop/shop-7.jpg'),
+    price: 699.0,
     },{
     Id:8,
     name: "Product 8",
@@ -131,7 +133,8 @@ export const getProducts =()=> async(dispatch)=>{
                         categoryId:item.categoryid,
                         imageSrc:`http://localhost:5000/${item.productimg}`,
                         name:item.productname,
-                        price:item.price
+                        price:item.price,
+                        mainCategory: item.maincategory || ""
                     }
                 })
                 dispatch(_getProducts(productsList))
@@ -162,6 +165,37 @@ export const _getFilteredProducts =(data)=>{
         type:actionTypes.FILTER_PRODUCT,
         data
     }
+}
+
+export const filterAndSortProducts = (products, options = {}) => {
+    const {
+        searchText = "",
+        category = "ALL",
+        sortBy = "NONE"
+    } = options;
+
+    const normalizedSearch = searchText.trim().toLowerCase();
+    const normalizedCategory = category.toLowerCase();
+
+    let filtered = products.filter((item) => {
+        const categoryMatched = category === "ALL"
+            ? true
+            : (item.mainCategory || "").toLowerCase() === normalizedCategory;
+        const searchMatched = normalizedSearch
+            ? (item.name || "").toLowerCase().includes(normalizedSearch)
+            : true;
+        return categoryMatched && searchMatched;
+    });
+
+    if (sortBy === "PRICE_ASC") {
+        filtered = [...filtered].sort((a, b) => Number(a.price) - Number(b.price));
+    } else if (sortBy === "PRICE_DESC") {
+        filtered = [...filtered].sort((a, b) => Number(b.price) - Number(a.price));
+    } else if (sortBy === "NAME_ASC") {
+        filtered = [...filtered].sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+    }
+
+    return filtered;
 }
 
 export const applyFilter =(param,data)=> (dispatch)=>{

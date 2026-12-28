@@ -7,33 +7,79 @@ const initialState = {
     totalQuantity: 0
 }
 
+const buildCartState = (items) => ({
+    item: items,
+    itemPriceTotal: items.reduce((sum, current) => sum + current.itemtotal, 0),
+    totalItems: items.length,
+    totalQuantity: items.reduce((sum, current) => sum + current.quantity, 0)
+});
+
 export const cart = (state = initialState, action) => {
     switch (action.type) {
-        case actionTypes.ADD_CART_ITEM:
-            let item_exists = state.item.find(x => x.Id === action.data.Id);
-            if (item_exists) {
-                    item_exists.quantity+=action.data.quantity || 1;
-                    item_exists.itemtotal = item_exists.price*item_exists.quantity;
-                    return{
-                        ...state,
-                        itemPriceTotal: state.item.reduce((a, b) => a + (b.itemtotal) || 0, 0),
-                        totalItems: state.item.length,
-                        totalQuantity: state.item.reduce((a, b) => a + (b.quantity) || 0, 0)
-                    }
-            }
-            else {
-                let tmpdata = action.data;
-                tmpdata.quantity = action.data.quantity || 1;
-                tmpdata.itemtotal = tmpdata.price * tmpdata.quantity;
+        case actionTypes.ADD_CART_ITEM: {
+            const incomingQuantity = action.data.quantity || 1;
+            const itemIndex = state.item.findIndex((x) => x.Id === action.data.Id);
+            const updatedItems = [...state.item];
 
-                return {
-                    ...state,
-                    item: [...state.item, tmpdata],
-                    itemPriceTotal: state.item.reduce((a, b) => a + (b.itemtotal) || 0, 0) + tmpdata.itemtotal,
-                    totalItems: state.item.length + 1,
-                    totalQuantity: state.item.reduce((a, b) => a + (b.quantity) || 0, 0) + tmpdata.quantity
-                }
+            if (itemIndex >= 0) {
+                const currentItem = updatedItems[itemIndex];
+                const quantity = currentItem.quantity + incomingQuantity;
+                updatedItems[itemIndex] = {
+                    ...currentItem,
+                    quantity,
+                    itemtotal: currentItem.price * quantity
+                };
+            } else {
+                updatedItems.push({
+                    ...action.data,
+                    quantity: incomingQuantity,
+                    itemtotal: action.data.price * incomingQuantity
+                });
             }
+
+            return {
+                ...state,
+                ...buildCartState(updatedItems)
+            };
+        }
+
+        case actionTypes.CLEAR_CART:
+            return initialState;
+
+        case actionTypes.UPDATE_CART_ITEM_QUANTITY: {
+            const { id, delta } = action.data;
+            const updatedItems = state.item
+                .map((item) => {
+                    if (item.Id !== id) {
+                        return item;
+                    }
+
+                    const quantity = item.quantity + delta;
+                    if (quantity <= 0) {
+                        return null;
+                    }
+
+                    return {
+                        ...item,
+                        quantity,
+                        itemtotal: item.price * quantity
+                    };
+                })
+                .filter(Boolean);
+
+            return {
+                ...state,
+                ...buildCartState(updatedItems)
+            };
+        }
+
+        case actionTypes.REMOVE_CART_ITEM: {
+            const updatedItems = state.item.filter((item) => item.Id !== action.data.id);
+            return {
+                ...state,
+                ...buildCartState(updatedItems)
+            };
+        }
 
         default:
             return state;

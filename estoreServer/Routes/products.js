@@ -14,6 +14,7 @@ product.get("/getCategories",(req,res)=>{
             res.status(500).json(appData);
         }else{
             connection.query('Select * from categories',(error,rows)=>{
+                connection.release();
                 if(error){
                     console.log('Database query error:', error);
                     appData.isError = true;
@@ -39,7 +40,16 @@ product.get("/getProducts",(req,res)=>{
             appData.data = err;
             res.status(500).json(appData);
         }else{
-            connection.query('Select * from products',(error,rows)=>{
+            connection.query(
+                `SELECT 
+                    p.*,
+                    c.category AS subcategory,
+                    parent.category AS maincategory
+                 FROM products p
+                 LEFT JOIN categories c ON c.categoryid = p.categoryid
+                 LEFT JOIN categories parent ON parent.categoryid = c.parentcategoryid`,
+                (error,rows)=>{
+                connection.release();
                 if(error){
                     console.log('Database query error:', error);
                     appData.isError = true;

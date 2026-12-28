@@ -79,7 +79,7 @@ export const getProductCatgories =()=> async(dispatch)=>{
      let tempCat = [];
     await axios({
         method: "get",
-        url: "http://localhost:5000/product/api/getCategories"
+        url: "https://estore-api-production.up.railway.app/product/api/getCategories"
     }).then((res) => {
         console.log("RESPONSE FROM API", res.data);
 
@@ -124,14 +124,14 @@ export const getProductCatgories =()=> async(dispatch)=>{
 export const getProducts =()=> async(dispatch)=>{
     await axios({
         method: "get",
-        url: "http://localhost:5000/product/api/getProducts"  
+        url: "https://estore-api-production.up.railway.app/product/api/getProducts"  
         }).then((res) => {
             try{
                 let productsList = res.data.data.map((item)=>{
                     return {
                         Id:item.id,
                         categoryId:item.categoryid,
-                        imageSrc:`http://localhost:5000/${item.productimg}`,
+                        imageSrc:`https://estore-api-production.up.railway.app/${item.productimg}`,
                         name:item.productname,
                         price:item.price,
                         mainCategory: item.maincategory || ""

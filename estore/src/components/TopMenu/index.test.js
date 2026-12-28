@@ -16,11 +16,11 @@ jest.mock('react-router-dom', () => ({
 test('accessories and kids menu filters exact products and home resets', () => {
     const dispatch = jest.fn();
     const products = [
-        { imageSrc: 'http://localhost:5000/Upload/img/shop/shop-2.jpg' },
-        { imageSrc: 'http://localhost:5000/Upload/img/shop/shop-7.jpg' },
-        { imageSrc: 'http://localhost:5000/Upload/img/shop/shop-8.jpg' },
-        { imageSrc: 'http://localhost:5000/Upload/img/shop/shop-10.jpg' },
-        { imageSrc: 'http://localhost:5000/Upload/img/shop/shop-5.jpg' }
+        { imageSrc: 'https://estore-api-production.up.railway.app/Upload/img/shop/shop-2.jpg' },
+        { imageSrc: 'https://estore-api-production.up.railway.app/Upload/img/shop/shop-7.jpg' },
+        { imageSrc: 'https://estore-api-production.up.railway.app/Upload/img/shop/shop-8.jpg' },
+        { imageSrc: 'https://estore-api-production.up.railway.app/Upload/img/shop/shop-10.jpg' },
+        { imageSrc: 'https://estore-api-production.up.railway.app/Upload/img/shop/shop-5.jpg' }
     ];
 
     useDispatch.mockReturnValue(dispatch);
@@ -36,16 +36,16 @@ test('accessories and kids menu filters exact products and home resets', () => {
     const accessoriesAction = dispatch.mock.calls[dispatch.mock.calls.length - 1][0];
     expect(accessoriesAction.type).toBe('FILTER_PRODUCT');
     expect(accessoriesAction.data.map((item) => item.imageSrc)).toEqual([
-        'http://localhost:5000/Upload/img/shop/shop-2.jpg',
-        'http://localhost:5000/Upload/img/shop/shop-7.jpg',
-        'http://localhost:5000/Upload/img/shop/shop-8.jpg'
+        'https://estore-api-production.up.railway.app/Upload/img/shop/shop-2.jpg',
+        'https://estore-api-production.up.railway.app/Upload/img/shop/shop-7.jpg',
+        'https://estore-api-production.up.railway.app/Upload/img/shop/shop-8.jpg'
     ]);
 
     fireEvent.click(screen.getByText('Kids'));
     const kidsAction = dispatch.mock.calls[dispatch.mock.calls.length - 1][0];
     expect(kidsAction.type).toBe('FILTER_PRODUCT');
     expect(kidsAction.data.map((item) => item.imageSrc)).toEqual([
-        'http://localhost:5000/Upload/img/shop/shop-10.jpg'
+        'https://estore-api-production.up.railway.app/Upload/img/shop/shop-10.jpg'
     ]);
 
     fireEvent.click(screen.getByText('Home'));

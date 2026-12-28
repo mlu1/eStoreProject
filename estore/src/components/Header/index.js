@@ -68,8 +68,8 @@ const Header = () => {
     setIsSubmitting(true);
 
     const endpoint = authMode === "signup"
-      ? "http://localhost:5000/auth/api/signUp"
-      : "http://localhost:5000/auth/api/signIn";
+      ? "https://estore-api-production.up.railway.app/auth/api/signUp"
+      : "https://estore-api-production.up.railway.app/auth/api/signIn";
 
     const payload = authMode === "signup"
       ? formData

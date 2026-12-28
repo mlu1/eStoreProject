@@ -17,7 +17,7 @@ const Orders = () => {
             }
 
             try {
-                const response = await axios.get("http://localhost:5000/orders/api/my-orders", {
+                const response = await axios.get("https://estore-api-production.up.railway.app/orders/api/my-orders", {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }

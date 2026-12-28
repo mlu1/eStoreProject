@@ -28,7 +28,7 @@ const Cart = () => {
         setPurchaseMessage("");
         try {
             const response = await axios.post(
-                "http://localhost:5000/orders/api/checkout",
+                "https://estore-api-production.up.railway.app/orders/api/checkout",
                 { items: cart.item },
                 {
                     headers: {

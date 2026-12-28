@@ -43,7 +43,7 @@ test('submits sign up details from popup', async () => {
 
     await waitFor(() => {
         expect(axios.post).toHaveBeenCalledWith(
-            'http://localhost:5000/auth/api/signUp',
+            'https://estore-api-production.up.railway.app/auth/api/signUp',
             {
                 name: 'Jane',
                 email: 'jane@example.com',

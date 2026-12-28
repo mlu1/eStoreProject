@@ -1,80 +1,6 @@
 import * as actionTypes from "./types"
 import axios from "axios"
 
-const product = [{
-    Id:1,
-    name: "Product 1",
-    imageSrc:require('../../../assets/img/shop/shop-1.jpg'),
-    price:590.0,
-    rating:5
-    },{
-    Id:2,
-    name: "Product 2",
-    imageSrc:require('../../../assets/img/shop/shop-2.jpg'),
-    price:490.0,
-    },{
-    Id:3,
-    name: "Product 3",
-    imageSrc:require('../../../assets/img/shop/shop-3.jpg'),
-    price:690.0
-    },{
-    Id:4,
-    name: "Product 4",
-    imageSrc:require('../../../assets/img/shop/shop-4.jpg'),
-    price: 799.0,
-    },{
-    Id:5,
-    name: "Product 5",
-    imageSrc:require('../../../assets/img/shop/shop-5.jpg'),
-    price:390.0,
-    },{
-    Id:6,
-    name: "Product 6",
-    imageSrc:require('../../../assets/img/shop/shop-6.jpg'),
-    price:299.0,
-    },{
-    Id:7,
-    name: "Product 7",
-    imageSrc:require('../../../assets/img/shop/shop-7.jpg'),
-    price: 699.0,
-    },{
-    Id:8,
-    name: "Product 8",
-    imageSrc:require('../../../assets/img/shop/shop-8.jpg'),
-    price:799.0,
-    },{
-    Id:9,
-    name: "Product 9",
-    imageSrc:require('../../../assets/img/shop/shop-9.jpg'),
-    price:899.0,
-    }]  
-
-
-const productCatgories = [
-    {
-        id:1,
-        Category:'Kids',
-        SubCategory:[{
-            Id:1,
-            Name:'Dresses'
-        },  {
-            Id:2,
-            Name:'Jacket'
-        }]
-    },
-    {
-        id:2,
-        Category:'Men',
-        SubCategory:[{
-            Id:1,
-            Name:'TShirt'
-        },  {
-            Id:2,
-            Name:'Jacket'
-        }]
-    }
-]
-
 export const getProductCatgories =()=> async(dispatch)=>{
      let tempCat = [];
     await axios({
@@ -146,11 +72,6 @@ export const getProducts =()=> async(dispatch)=>{
         }).catch((err) => {
             console.log("RESPONSE ERROR", err);
         })
-    
-    /**  dispatch({type:actionTypes.PRODUCT,
-    data:product
-    }) 
-    */     
 }
 
 export const _getProducts =(data)=>{

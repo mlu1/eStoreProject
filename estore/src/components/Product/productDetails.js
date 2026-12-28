@@ -43,7 +43,7 @@ const ProductDetails = (props) => {
             )}
             <div className="component_product_details">
                 <div className="col-lg-6">
-                    <img src={item.imageSrc} />
+                    <img src={item.imageSrc} alt={item.name} />
                 </div>
                 <div className="col-lg-6">
                     <div className="product_details_text">

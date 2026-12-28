@@ -1,8 +1,7 @@
 import React,{useEffect, useState} from "react";
 import {useSelector,useDispatch} from "react-redux";
 import * as actions from "../../redux/actions";
-import {Link,NavLink} from "react-router-dom"
-import productdetails from "./productDetails";
+import {Link} from "react-router-dom"
 
 import './_product.scss'
 
@@ -16,12 +15,12 @@ import './_product.scss'
 
 const Product = () => {
     const dispatch = useDispatch();
-    const { product: { products,filteredProduct},cart} = useSelector((obj) => obj);
+    const { product: { filteredProduct },cart} = useSelector((obj) => obj);
     const [showLoginPopup, setShowLoginPopup] = useState(false);
 
     useEffect(() => {
         dispatch(actions.getProducts());
-    }, [])
+    }, [dispatch])
 
     useEffect(() => {
         console.log("FROM", cart);
@@ -50,7 +49,7 @@ const Product = () => {
             <div className="col-lg-4 col-md-6">
                 <div className="product__item">
                     <div className="product__item__pic">
-                        <img className="product__item__pic" src={item.imageSrc}/>
+                        <img className="product__item__pic" src={item.imageSrc} alt={item.name}/>
                         <ul className="product__hover">
                             <li>
                                 <a href={item.imageSrc}>
@@ -58,9 +57,9 @@ const Product = () => {
                                 </a>
                             </li>
                             <li>
-                                <a href="" onClick={(event) => { event.preventDefault(); addCartItems(item); }}>
+                                <button type="button" aria-label={`Add ${item.name} to cart`} onClick={() => addCartItems(item)}>
                                     <span className="fa fa-shopping-cart"/>
-                                </a>
+                                </button>
                             </li>
                         </ul>
                     </div>

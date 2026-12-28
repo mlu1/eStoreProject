@@ -34,7 +34,7 @@
         }
 
         &:hover{
-            a {
+            a, button {
                 background: red;
                 span{
                     color:#fff;
@@ -44,7 +44,9 @@
             }
         }
 
-        a{
+        a, button{
+            padding: 0;
+            border: none;
             text-align: center;
             font-size: 18px;
             display: block;

@@ -45,7 +45,7 @@
       .card-heading {
         cursor: pointer;
     
-        a {
+        span {
           font-size: 14px;
           font-weight: 500;
           color: black;
@@ -84,8 +84,8 @@ display: block;
 }
 
 
-.category_accordian .card-heading a:after,
-.category_accordian .card-heading > a.active[aria-expanded="false"]:after {
+.category_accordian .card-heading span:after,
+.category_accordian .card-heading > span.active[aria-expanded="false"]:after {
   content: "\f107";
   font-size: 14px;
   font-family: "FontAwesome";
@@ -95,7 +95,7 @@ display: block;
   top: 0px;
 }
 
-.category_accordian .card-heading.active a:after {
+.category_accordian .card-heading.active span:after {
   content: "\f106";
   font-size: 14px;
   font-family: "FontAwesome";
@@ -105,8 +105,8 @@ display: block;
   top: -1px;
 }
 
-.category_accordian .card-heading a[aria-expanded="true"]:after,
-.category_accordian .card-heading > a.active:after {
+.category_accordian .card-heading span[aria-expanded="true"]:after,
+.category_accordian .card-heading > span.active:after {
   content: "\f106";
   font-size: 14px;
   font-family: "FontAwesome";

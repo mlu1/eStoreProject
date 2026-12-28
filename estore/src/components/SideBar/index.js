@@ -12,7 +12,7 @@ const SideBar=()=>{
 
     useEffect(()=>{
         dispatch(actions.getProductCatgories())
-    },[])
+    },[dispatch])
 
     const applyFilter=(item)=>{
        let tmpFilter ={
@@ -68,7 +68,7 @@ const SideBar=()=>{
                                 <div className="accordian">
                                     <div className="card">
                                         <div className="card-heading">
-                                            <a>{item.Category}</a>
+                                            <span>{item.Category}</span>
                                         </div>
                                         <div className="card-body">
                                             <ul>
